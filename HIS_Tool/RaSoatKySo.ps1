@@ -1914,6 +1914,7 @@ function Invoke-CheckAppUpdate {
 
     try {
         $remoteText = (Invoke-WebRequest -Uri "$rawBase/version.json?t=$ts" -UseBasicParsing -TimeoutSec 15).Content
+        $remoteText = ([string]$remoteText).TrimStart([char]0xFEFF)
         $remote = $remoteText | ConvertFrom-Json
         $localVer = [version]$local.Version
         $remoteVer = [version]$remote.Version
