@@ -8,7 +8,7 @@
 - Rà soát chữ ký theo 24 mục giấy tờ trong `HIS_Tool/audit_rules.json` (có thể bật **Rà toàn bộ văn bản EMR**). Tự động phân trang cho hồ sơ dài ngày có trên 200 văn bản.
 - Đối chiếu chứng từ theo ngày (bật/tắt tại menu **Đối chiếu theo ngày**):
   - CLVT / MRI — biên bản hội chẩn (cùng ngày)
-  - Y lệnh thuốc — phiếu công khai thuốc (cùng ngày)
+  - Y lệnh thuốc — phiếu công khai thuốc (theo đợt điều trị — ký 1 lần lúc ra viện)
   - Tờ điều trị — phiếu chăm sóc (cùng ngày)
   - Truyền máu — biên bản hội chẩn (±1 ngày)
   - Phẫu thuật — biên bản hội chẩn (±1 ngày)

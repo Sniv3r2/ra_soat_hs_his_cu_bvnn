@@ -528,21 +528,27 @@ function Invoke-TreatmentCrossCheckAudit {
         }
     }
 
-    # 2. Y lệnh thuốc -> Phiếu công khai thuốc (cùng ngày)
+    # 2. Y lệnh thuốc -> Phiếu công khai thuốc (theo đợt điều trị — ký 1 lần lúc ra viện)
     if ($CheckDrugDisclosure) {
         $drugList = @(Get-MosSereServByType -Session $Session -TreatmentId $treatId -ServiceTypeId 6)
-        $byDayCount = @{}
-        foreach ($ss in $drugList) {
-            $tStr = ([string](Get-SafeProp $ss "TDL_INTRUCTION_TIME")).Trim()
-            if ($tStr.Length -lt 8) { continue }
-            $dk = $tStr.Substring(0, 8)
-            if ($byDayCount.ContainsKey($dk)) { $byDayCount[$dk]++ }
-            else { $byDayCount[$dk] = 1 }
-        }
-        foreach ($dk in ($byDayCount.Keys | Sort-Object)) {
-            if (-not (Test-DayMatchInSet -TargetDayKey $dk -CandidateDayKeys $drugDiscDays -ToleranceDays 0)) {
-                & $addFinding $dk "Công khai thuốc" "Cùng ngày (0)" "Có $($byDayCount[$dk]) y lệnh thuốc" "Thiếu phiếu công khai thuốc"
+        if ($drugList.Count -gt 0 -and $drugDiscDays.Count -eq 0) {
+            $drugDaySet = New-Object 'System.Collections.Generic.HashSet[string]'
+            $lastDrugDay = ""
+            foreach ($ss in $drugList) {
+                $tStr = ([string](Get-SafeProp $ss "TDL_INTRUCTION_TIME")).Trim()
+                if ($tStr.Length -ge 8) {
+                    $dk = $tStr.Substring(0, 8)
+                    [void]$drugDaySet.Add($dk)
+                    if ($dk -gt $lastDrugDay) { $lastDrugDay = $dk }
+                }
             }
+            $displayDayKey = $lastDrugDay
+            $outRaw = ([string](Get-SafeProp $Treatment "RaVien")).Trim()
+            if ($outRaw -match '^(\d{2})/(\d{2})/(\d{4})') {
+                $displayDayKey = "$($Matches[3])$($Matches[2])$($Matches[1])"
+            }
+            $dayCount = $drugDaySet.Count
+            & $addFinding $displayDayKey "Công khai thuốc" "Theo đợt (ra viện)" "Có $($drugList.Count) y lệnh thuốc ($dayCount ngày)" "Thiếu phiếu công khai thuốc"
         }
     }
 

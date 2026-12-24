@@ -201,7 +201,7 @@ $mnuAuditReloadRules = New-Object System.Windows.Forms.ToolStripMenuItem("Tải 
 $mnuCross = New-Object System.Windows.Forms.ToolStripMenuItem("Đối chiếu theo ngày")
 $mnuCrossClvt = New-Object System.Windows.Forms.ToolStripMenuItem("CLVT / MRI — biên bản hội chẩn (cùng ngày)")
 $mnuCrossClvt.CheckOnClick = $true; $mnuCrossClvt.Checked = $true
-$mnuCrossDrug = New-Object System.Windows.Forms.ToolStripMenuItem("Y lệnh thuốc — phiếu công khai (cùng ngày)")
+$mnuCrossDrug = New-Object System.Windows.Forms.ToolStripMenuItem("Y lệnh thuốc — phiếu công khai (theo đợt)")
 $mnuCrossDrug.CheckOnClick = $true; $mnuCrossDrug.Checked = $true
 $mnuCrossCare = New-Object System.Windows.Forms.ToolStripMenuItem("Tờ điều trị — phiếu chăm sóc (cùng ngày)")
 $mnuCrossCare.CheckOnClick = $true; $mnuCrossCare.Checked = $true
@@ -1383,7 +1383,7 @@ function Show-HelpDialog {
         "   Nhấp đúp một dòng (hoặc bấm ""Xem PDF"") để mở file PDF kiểm tra. Nút ""Ký số (HSM)"" chỉ bật khi văn bản đang ở lượt ký của tài khoản bạn đang đăng nhập; hãy kiểm tra nội dung PDF trước khi bấm xác nhận ký.",
         "",
         "4. Đối chiếu chứng từ theo ngày",
-        "   Mở menu ""Đối chiếu theo ngày"" ở thanh trên cùng để bật/tắt 5 quy tắc: CLVT/MRI — biên bản hội chẩn (cùng ngày), y lệnh thuốc — phiếu công khai (cùng ngày), tờ điều trị — phiếu chăm sóc (cùng ngày), truyền máu và phẫu thuật — biên bản hội chẩn (±1 ngày). Kết quả nằm ở tab ""Thiếu chứng từ theo ngày"".",
+        "   Mở menu ""Đối chiếu theo ngày"" ở thanh trên cùng để bật/tắt 5 quy tắc: CLVT/MRI — biên bản hội chẩn (cùng ngày), y lệnh thuốc — phiếu công khai (theo đợt điều trị, ký 1 lần lúc ra viện), tờ điều trị — phiếu chăm sóc (cùng ngày), truyền máu và phẫu thuật — biên bản hội chẩn (±1 ngày). Kết quả nằm ở tab ""Thiếu chứng từ theo ngày"".",
         "",
         "5. Mở trên HIS Desktop & xuất kết quả",
         "   Chọn một dòng rồi bấm ""Mở HIS"" để copy mã hồ sơ và chuyển sang HIS Desktop (bấm Ctrl+V để tìm). Bấm ""Xuất Excel"" để lưu file .xlsx gồm 3 sheet (giữ nguyên số 0 đầu), hoặc ""Copy"" để dán nhanh sang Excel.",
