@@ -1,0 +1,20 @@
+# Output & build artifacts
+Output/
+dist/
+*.tmp.*
+*.tmp.xlsx
+*.bak
+*.log
+
+# Local machine config (contains last logged-in username and local paths)
+HIS_Tool/config.json
+
+# Patient / clinical data exports (never commit)
+*.xlsx
+*.xls
+*.pdf
+*.csv
+
+# OS junk
+Thumbs.db
+Desktop.ini

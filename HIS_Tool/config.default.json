@@ -1,0 +1,10 @@
+﻿{
+  "AcsBaseUri": "http://10.0.0.27:1401",
+  "MosBaseUri": "http://10.0.0.27:1408",
+  "EmrBaseUri": "http://10.0.0.12:1415",
+  "FssBaseUri": "http://10.0.0.12:1435",
+  "ApplicationCode": "HIS",
+  "OutputDir": "",
+  "LastUsername": "",
+  "HisExePath": "c:\\Users\\backup\\Downloads\\2.51.0\\2.51.0\\HIS.exe"
+}

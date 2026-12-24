@@ -1,0 +1,26 @@
+vỏ hành chính 
+vỏ hỏi bệnh 
+vỏ tổng kết
+phiếu khám vào viện
+tờ điều trị theo từng ngày
+tờ điều trị theo tình trạng người bệnh
+tờ phiếu chăm sóc
+phiếu truyền dịch
+phiếu theo dõi chức năng sống
+biên bản hội chẩn chụp CVLT MRI
+Phẫu thuật thủ thuật
+phiếu chỉ định
+Phiếu phẫu thuật thủ thuật
+biên bản hội chẩn phẫu thuật
+phiếu gây mê 
+bản kiểm an toàn phẫu thuật
+truyền máu
+phiếu hội chẩn truyền máu
+phiếu chỉ định truyền máu
+phiếu theo dõi truyền máu
+bảng kê thanh toán
+bảng công khai thuốc.
+phiếu chỉ định xét nghiệm
+phiếu kết quả xét nghiệm 
+giấy ra viện
+*giấy cám kết sử dụng vụ theo yêu cầu *

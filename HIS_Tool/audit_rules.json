@@ -1,0 +1,146 @@
+﻿[
+  {
+    "Id": "vo-hanh-chinh",
+    "Group": "Hành chính & Điều trị",
+    "Name": "Vỏ hành chính",
+    "Keywords": ["vo hanh chinh", "vo benh an hanh chinh"]
+  },
+  {
+    "Id": "vo-hoi-benh",
+    "Group": "Hành chính & Điều trị",
+    "Name": "Vỏ hỏi bệnh",
+    "Keywords": ["vo hoi benh", "hoi benh"]
+  },
+  {
+    "Id": "vo-tong-ket",
+    "Group": "Hành chính & Điều trị",
+    "Name": "Vỏ tổng kết",
+    "Keywords": ["vo tong ket", "tong ket benh an"]
+  },
+  {
+    "Id": "phieu-kham-vao-vien",
+    "Group": "Hành chính & Điều trị",
+    "Name": "Phiếu khám vào viện",
+    "Keywords": ["phieu kham vao vien", "phieu kham benh vao vien", "phieu kham benh"]
+  },
+  {
+    "Id": "to-dieu-tri-ngay",
+    "Group": "Hành chính & Điều trị",
+    "Name": "Tờ điều trị theo từng ngày",
+    "Keywords": ["to dieu tri"]
+  },
+  {
+    "Id": "to-dieu-tri-tinh-trang",
+    "Group": "Hành chính & Điều trị",
+    "Name": "Tờ điều trị theo tình trạng người bệnh",
+    "Keywords": ["tinh trang nguoi benh", "to dieu tri theo tinh trang"]
+  },
+  {
+    "Id": "to-phieu-cham-soc",
+    "Group": "Hành chính & Điều trị",
+    "Name": "Tờ phiếu chăm sóc",
+    "Keywords": ["phieu cham soc", "to cham soc"]
+  },
+  {
+    "Id": "phieu-truyen-dich",
+    "Group": "Hành chính & Điều trị",
+    "Name": "Phiếu truyền dịch",
+    "Keywords": ["phieu truyen dich", "theo doi truyen dich"]
+  },
+  {
+    "Id": "phieu-chuc-nang-song",
+    "Group": "Hành chính & Điều trị",
+    "Name": "Phiếu theo dõi chức năng sống",
+    "Keywords": ["chuc nang song", "dau hieu sinh ton"]
+  },
+  {
+    "Id": "giay-ra-vien",
+    "Group": "Hành chính & Điều trị",
+    "Name": "Giấy ra viện",
+    "Keywords": ["giay ra vien"]
+  },
+  {
+    "Id": "bien-ban-hoi-chan-clvt-mri",
+    "Group": "Hội chẩn & CĐHA",
+    "Name": "Biên bản hội chẩn chụp CLVT / MRI",
+    "Keywords": ["bien ban hoi chan chup", "hoi chan chup", "hoi chan clvt", "hoi chan cvlt", "hoi chan mri", "clvt", "cvlt", "cat lop vi tinh", "mri", "cong huong tu"]
+  },
+  {
+    "Id": "phieu-chi-dinh-pttt",
+    "Group": "Phẫu thuật thủ thuật",
+    "Name": "Phiếu chỉ định (PTTT)",
+    "Keywords": ["phieu chi dinh"]
+  },
+  {
+    "Id": "phieu-pttt",
+    "Group": "Phẫu thuật thủ thuật",
+    "Name": "Phiếu phẫu thuật thủ thuật",
+    "Keywords": ["phau thuat thu thuat", "pttt", "cach thuc phau thuat", "bieu mau khac - pttt"]
+  },
+  {
+    "Id": "bien-ban-hoi-chan-pt",
+    "Group": "Phẫu thuật thủ thuật",
+    "Name": "Biên bản hội chẩn phẫu thuật",
+    "Keywords": ["hoi chan phau thuat", "bien ban hoi chan", "trich bien ban hoi chan"]
+  },
+  {
+    "Id": "phieu-gay-me",
+    "Group": "Phẫu thuật thủ thuật",
+    "Name": "Phiếu gây mê",
+    "Keywords": ["phieu gay me", "gay me hoi suc"]
+  },
+  {
+    "Id": "ban-kiem-an-toan-pt",
+    "Group": "Phẫu thuật thủ thuật",
+    "Name": "Bản kiểm an toàn phẫu thuật",
+    "Keywords": ["kiem an toan phau thuat", "bang kiem an toan"]
+  },
+  {
+    "Id": "phieu-hoi-chan-truyen-mau",
+    "Group": "Truyền máu",
+    "Name": "Phiếu hội chẩn truyền máu",
+    "Keywords": ["bien ban hoi chan truyen mau", "hoi chan truyen mau"]
+  },
+  {
+    "Id": "phieu-chi-dinh-truyen-mau",
+    "Group": "Truyền máu",
+    "Name": "Phiếu chỉ định truyền máu",
+    "Keywords": ["chi dinh truyen mau"]
+  },
+  {
+    "Id": "phieu-theo-doi-truyen-mau",
+    "Group": "Truyền máu",
+    "Name": "Phiếu theo dõi truyền máu",
+    "Keywords": ["theo doi truyen mau"]
+  },
+  {
+    "Id": "bang-ke-thanh-toan",
+    "Group": "Thanh toán, Xét nghiệm & Cam kết",
+    "Name": "Bảng kê thanh toán",
+    "Keywords": ["bang ke thanh toan", "bang ke tong hop", "bang ke chi phi", "6556"]
+  },
+  {
+    "Id": "bang-cong-khai-thuoc",
+    "Group": "Thanh toán, Xét nghiệm & Cam kết",
+    "Name": "Bảng công khai thuốc",
+    "Keywords": ["cong khai thuoc", "phieu cong khai"]
+  },
+  {
+    "Id": "phieu-chi-dinh-xet-nghiem",
+    "Group": "Thanh toán, Xét nghiệm & Cam kết",
+    "Name": "Phiếu chỉ định xét nghiệm",
+    "Keywords": ["chi dinh xet nghiem"]
+  },
+  {
+    "Id": "phieu-ket-qua-xet-nghiem",
+    "Group": "Thanh toán, Xét nghiệm & Cam kết",
+    "Name": "Phiếu kết quả xét nghiệm",
+    "Keywords": ["ket qua xet nghiem", "phieu xet nghiem"]
+  },
+  {
+    "Id": "giay-cam-ket-dv-yeu-cau",
+    "Group": "Thanh toán, Xét nghiệm & Cam kết",
+    "Name": "Giấy cam kết sử dụng dịch vụ theo yêu cầu",
+    "Keywords": ["cam ket su dung", "dich vu theo yeu cau", "tu nguyen"]
+  }
+]
