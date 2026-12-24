@@ -1,7 +1,7 @@
 {
-  "Version": "1.2.1",
+  "Version": "1.2.2",
   "RepoOwner": "Sniv3r2",
   "RepoName": "ra_soat_hs_his_cu_bvnn",
   "Branch": "main",
-  "Notes": "Đổi quy tắc kiểm tra phiếu công khai thuốc sang theo đợt điều trị (ký 1 lần lúc ra viện)."
+  "Notes": "Thêm đối chiếu phiếu theo dõi chức năng sống (cùng ngày), xóa nền icon trong suốt và nhúng manifest asInvoker cho bộ cài không cần quyền Admin."
 }

@@ -26,7 +26,7 @@ try {
         @{ Src = "HIS_Tool\audit_rules.json";    Entry = "HIS_Tool/audit_rules.json" },
         @{ Src = "HIS_Tool\config.default.json"; Entry = "HIS_Tool/config.default.json" },
         @{ Src = "HIS_Tool\version.json";        Entry = "HIS_Tool/version.json" },
-        @{ Src = "HIS_Tool\logo.png";            Entry = "HIS_Tool/logo.png" },
+        @{ Src = "logo.png";                     Entry = "HIS_Tool/logo.png" },
         @{ Src = "HIS_Tool\logo.ico";            Entry = "HIS_Tool/logo.ico" },
         @{ Src = "Chay_Ra_Soat_Ky_So.bat";       Entry = "Chay_Ra_Soat_Ky_So.bat" },
         @{ Src = "cac muc can ra soat.txt.txt";  Entry = "cac muc can ra soat.txt.txt" }
@@ -106,6 +106,21 @@ internal static class SetupBootstrapper {
 '@
     [System.IO.File]::WriteAllText($csPath, $csCode, [System.Text.Encoding]::UTF8)
 
+    $manifestPath = Join-Path $stageDir "app.manifest"
+    $manifestXml = @'
+<?xml version="1.0" encoding="utf-8"?>
+<assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
+  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
+    <security>
+      <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
+        <requestedExecutionLevel level="asInvoker" uiAccess="false" />
+      </requestedPrivileges>
+    </security>
+  </trustInfo>
+</assembly>
+'@
+    [System.IO.File]::WriteAllText($manifestPath, $manifestXml, (New-Object System.Text.UTF8Encoding($false)))
+
     $outExe = Join-Path $distDir "Setup_RaSoatHoSoEMR.exe"
     if (Test-Path -LiteralPath $outExe) { Remove-Item -LiteralPath $outExe -Force }
 
@@ -116,6 +131,7 @@ internal static class SetupBootstrapper {
         "/optimize+",
         "/out:`"$outExe`"",
         "/win32icon:`"$icoPath`"",
+        "/win32manifest:`"$manifestPath`"",
         "/reference:System.Windows.Forms.dll",
         "/resource:`"$payloadZip`",payload.zip",
         "/resource:`"$installScriptDst`",Install_RaSoatHoSoEMR.ps1",

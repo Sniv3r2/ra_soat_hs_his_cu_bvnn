@@ -205,6 +205,8 @@ $mnuCrossDrug = New-Object System.Windows.Forms.ToolStripMenuItem("Y lệnh thu�
 $mnuCrossDrug.CheckOnClick = $true; $mnuCrossDrug.Checked = $true
 $mnuCrossCare = New-Object System.Windows.Forms.ToolStripMenuItem("Tờ điều trị — phiếu chăm sóc (cùng ngày)")
 $mnuCrossCare.CheckOnClick = $true; $mnuCrossCare.Checked = $true
+$mnuCrossVital = New-Object System.Windows.Forms.ToolStripMenuItem("Tờ điều trị — phiếu chức năng sống (cùng ngày)")
+$mnuCrossVital.CheckOnClick = $true; $mnuCrossVital.Checked = $true
 $mnuCrossBlood = New-Object System.Windows.Forms.ToolStripMenuItem("Truyền máu — biên bản hội chẩn (±1 ngày)")
 $mnuCrossBlood.CheckOnClick = $true; $mnuCrossBlood.Checked = $true
 $mnuCrossSurgery = New-Object System.Windows.Forms.ToolStripMenuItem("Phẫu thuật — biên bản hội chẩn (±1 ngày)")
@@ -214,6 +216,7 @@ $mnuCrossAllOff = New-Object System.Windows.Forms.ToolStripMenuItem("Tắt tất
 [void]$mnuCross.DropDownItems.Add($mnuCrossClvt)
 [void]$mnuCross.DropDownItems.Add($mnuCrossDrug)
 [void]$mnuCross.DropDownItems.Add($mnuCrossCare)
+[void]$mnuCross.DropDownItems.Add($mnuCrossVital)
 [void]$mnuCross.DropDownItems.Add($mnuCrossBlood)
 [void]$mnuCross.DropDownItems.Add($mnuCrossSurgery)
 [void]$mnuCross.DropDownItems.Add((New-Object System.Windows.Forms.ToolStripSeparator))
@@ -1383,7 +1386,7 @@ function Show-HelpDialog {
         "   Nhấp đúp một dòng (hoặc bấm ""Xem PDF"") để mở file PDF kiểm tra. Nút ""Ký số (HSM)"" chỉ bật khi văn bản đang ở lượt ký của tài khoản bạn đang đăng nhập; hãy kiểm tra nội dung PDF trước khi bấm xác nhận ký.",
         "",
         "4. Đối chiếu chứng từ theo ngày",
-        "   Mở menu ""Đối chiếu theo ngày"" ở thanh trên cùng để bật/tắt 5 quy tắc: CLVT/MRI — biên bản hội chẩn (cùng ngày), y lệnh thuốc — phiếu công khai (theo đợt điều trị, ký 1 lần lúc ra viện), tờ điều trị — phiếu chăm sóc (cùng ngày), truyền máu và phẫu thuật — biên bản hội chẩn (±1 ngày). Kết quả nằm ở tab ""Thiếu chứng từ theo ngày"".",
+        "   Mở menu ""Đối chiếu theo ngày"" ở thanh trên cùng để bật/tắt 6 quy tắc: CLVT/MRI — biên bản hội chẩn (cùng ngày), y lệnh thuốc — phiếu công khai (theo đợt điều trị, ký 1 lần lúc ra viện), tờ điều trị — phiếu chăm sóc (cùng ngày), tờ điều trị — phiếu theo dõi chức năng sống (cùng ngày), truyền máu và phẫu thuật — biên bản hội chẩn (±1 ngày). Kết quả nằm ở tab ""Thiếu chứng từ theo ngày"".",
         "",
         "5. Mở trên HIS Desktop & xuất kết quả",
         "   Chọn một dòng rồi bấm ""Mở HIS"" để copy mã hồ sơ và chuyển sang HIS Desktop (bấm Ctrl+V để tìm). Bấm ""Xuất Excel"" để lưu file .xlsx gồm 3 sheet (giữ nguyên số 0 đầu), hoặc ""Copy"" để dán nhanh sang Excel.",
@@ -1854,6 +1857,7 @@ $mnuCrossAllOn.Add_Click({
     $mnuCrossClvt.Checked = $true
     $mnuCrossDrug.Checked = $true
     $mnuCrossCare.Checked = $true
+    $mnuCrossVital.Checked = $true
     $mnuCrossBlood.Checked = $true
     $mnuCrossSurgery.Checked = $true
 })
@@ -1861,6 +1865,7 @@ $mnuCrossAllOff.Add_Click({
     $mnuCrossClvt.Checked = $false
     $mnuCrossDrug.Checked = $false
     $mnuCrossCare.Checked = $false
+    $mnuCrossVital.Checked = $false
     $mnuCrossBlood.Checked = $false
     $mnuCrossSurgery.Checked = $false
 })
@@ -2182,13 +2187,14 @@ $btnStart.Add_Click({
                     foreach ($d in @($audit.Documents)) {
                         [void]$script:AllDocumentRows.Add($d)
                     }
-                    if ($mnuCrossClvt.Checked -or $mnuCrossDrug.Checked -or $mnuCrossCare.Checked -or $mnuCrossBlood.Checked -or $mnuCrossSurgery.Checked) {
+                    if ($mnuCrossClvt.Checked -or $mnuCrossDrug.Checked -or $mnuCrossCare.Checked -or $mnuCrossVital.Checked -or $mnuCrossBlood.Checked -or $mnuCrossSurgery.Checked) {
                         $crossFindings = @(Invoke-TreatmentCrossCheckAudit -Session $script:Session `
                             -Treatment $tr `
                             -ActiveEmrDocs $audit.AllActiveDocs `
                             -CheckClvtMri:$mnuCrossClvt.Checked `
                             -CheckDrugDisclosure:$mnuCrossDrug.Checked `
                             -CheckCareSheet:$mnuCrossCare.Checked `
+                            -CheckVitalSigns:$mnuCrossVital.Checked `
                             -CheckBloodConsult:$mnuCrossBlood.Checked `
                             -CheckSurgeryConsult:$mnuCrossSurgery.Checked)
                         foreach ($cf in $crossFindings) {

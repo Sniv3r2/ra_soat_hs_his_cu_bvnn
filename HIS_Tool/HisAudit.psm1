@@ -444,11 +444,12 @@ function Invoke-TreatmentCrossCheckAudit {
         [switch]$CheckClvtMri,
         [switch]$CheckDrugDisclosure,
         [switch]$CheckCareSheet,
+        [switch]$CheckVitalSigns,
         [switch]$CheckBloodConsult,
         [switch]$CheckSurgeryConsult
     )
     $findings = New-Object System.Collections.Generic.List[object]
-    if (-not ($CheckClvtMri -or $CheckDrugDisclosure -or $CheckCareSheet -or $CheckBloodConsult -or $CheckSurgeryConsult)) {
+    if (-not ($CheckClvtMri -or $CheckDrugDisclosure -or $CheckCareSheet -or $CheckVitalSigns -or $CheckBloodConsult -or $CheckSurgeryConsult)) {
         return @()
     }
 
@@ -458,6 +459,7 @@ function Invoke-TreatmentCrossCheckAudit {
     $consultSet = New-Object 'System.Collections.Generic.HashSet[string]'
     $drugDiscSet = New-Object 'System.Collections.Generic.HashSet[string]'
     $careSet = New-Object 'System.Collections.Generic.HashSet[string]'
+    $vitalSignsSet = New-Object 'System.Collections.Generic.HashSet[string]'
     $treatSheetCounts = @{}
 
     foreach ($doc in @($ActiveEmrDocs)) {
@@ -477,6 +479,10 @@ function Invoke-TreatmentCrossCheckAudit {
             $dk = Get-EmrDocumentDayKey -Document $doc
             if ($dk) { [void]$careSet.Add($dk) }
         }
+        if ($combined.Contains("chuc nang song") -or $combined.Contains("dau hieu sinh ton")) {
+            $dk = Get-EmrDocumentDayKey -Document $doc
+            if ($dk) { [void]$vitalSignsSet.Add($dk) }
+        }
         if ($dt.Contains("to dieu tri") -or ($dn.Contains("to dieu tri") -and -not $dn.Contains("so ket"))) {
             $dk = Get-EmrDocumentDayKey -Document $doc
             if ($dk) {
@@ -489,6 +495,7 @@ function Invoke-TreatmentCrossCheckAudit {
     $consultDays = @($consultSet)
     $drugDiscDays = @($drugDiscSet)
     $careDays = @($careSet)
+    $vitalSignsDays = @($vitalSignsSet)
 
     $addFinding = {
         param([string]$DayKey, [string]$Loai, [string]$QuyTac, [string]$CanCu, [string]$KetQua)
@@ -557,6 +564,15 @@ function Invoke-TreatmentCrossCheckAudit {
         foreach ($dk in ($treatSheetCounts.Keys | Sort-Object)) {
             if (-not (Test-DayMatchInSet -TargetDayKey $dk -CandidateDayKeys $careDays -ToleranceDays 0)) {
                 & $addFinding $dk "Phiếu chăm sóc" "Cùng ngày (0)" "Có $($treatSheetCounts[$dk]) tờ điều trị" "Thiếu phiếu chăm sóc"
+            }
+        }
+    }
+
+    # 6. Tờ điều trị -> Phiếu theo dõi chức năng sống (cùng ngày)
+    if ($CheckVitalSigns) {
+        foreach ($dk in ($treatSheetCounts.Keys | Sort-Object)) {
+            if (-not (Test-DayMatchInSet -TargetDayKey $dk -CandidateDayKeys $vitalSignsDays -ToleranceDays 0)) {
+                & $addFinding $dk "Chức năng sống" "Cùng ngày (0)" "Có $($treatSheetCounts[$dk]) tờ điều trị" "Thiếu phiếu theo dõi chức năng sống"
             }
         }
     }
