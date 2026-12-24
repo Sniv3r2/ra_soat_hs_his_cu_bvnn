@@ -52,24 +52,51 @@ try {
     $iconPath = Join-Path $installRoot "HIS_Tool\logo.ico"
     $ws = New-Object -ComObject WScript.Shell
 
-    $shortcutLocations = @(
-        (Join-Path ([Environment]::GetFolderPath("Desktop")) "Rà soát hồ sơ EMR.lnk"),
-        (Join-Path ([Environment]::GetFolderPath("Programs")) "Rà soát hồ sơ EMR.lnk")
+    $shortcutTargets = @(
+        @{ Label = "Desktop";    Dir = [Environment]::GetFolderPath("Desktop") },
+        @{ Label = "Start Menu"; Dir = [Environment]::GetFolderPath("Programs") }
     )
-    foreach ($lnkPath in $shortcutLocations) {
-        $sc = $ws.CreateShortcut($lnkPath)
-        $sc.TargetPath = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
-        $sc.Arguments = "-NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden -File `"$targetScript`""
-        $sc.WorkingDirectory = (Join-Path $installRoot "HIS_Tool")
-        if (Test-Path -LiteralPath $iconPath) {
-            $sc.IconLocation = "$iconPath,0"
+    $createdShortcuts = New-Object System.Collections.Generic.List[string]
+    $failedShortcuts = New-Object System.Collections.Generic.List[string]
+
+    foreach ($st in $shortcutTargets) {
+        try {
+            if ([string]::IsNullOrWhiteSpace($st.Dir)) { continue }
+            if (-not (Test-Path -LiteralPath $st.Dir)) {
+                New-Item -ItemType Directory -Path $st.Dir -Force | Out-Null
+            }
+            $lnkPath = Join-Path $st.Dir "Ra soat ho so EMR.lnk"
+            $sc = $ws.CreateShortcut($lnkPath)
+            $sc.TargetPath = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
+            $sc.Arguments = "-NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden -File `"$targetScript`""
+            $sc.WorkingDirectory = (Join-Path $installRoot "HIS_Tool")
+            if (Test-Path -LiteralPath $iconPath) {
+                $sc.IconLocation = "$iconPath,0"
+            }
+            $sc.Description = "Ra soat ho so EMR - HIS"
+            $sc.Save()
+            [void]$createdShortcuts.Add($st.Label)
+        } catch {
+            [void]$failedShortcuts.Add("$($st.Label) ($($_.Exception.Message))")
         }
-        $sc.Description = "Rà soát hồ sơ EMR - HIS"
-        $sc.Save()
+    }
+
+    $msg = "Cài đặt hoàn tất vào:`r`n$installRoot"
+    if ($createdShortcuts.Count -gt 0) {
+        $msg += "`r`n`r`nĐã tạo shortcut tại: $($createdShortcuts -join ', ')."
+    }
+    if ($failedShortcuts.Count -gt 0) {
+        $msg += "`r`n`r`nKhông tạo được shortcut tại: $($failedShortcuts -join '; ')."
+        $msg += "`r`nBạn vẫn mở được app bằng file Chay_Ra_Soat_Ky_So.bat trong thư mục cài."
+    }
+    $msg += "`r`n`r`nMở ứng dụng ngay bây giờ?"
+
+    if ($createdShortcuts.Count -eq 0) {
+        Start-Process -FilePath "explorer.exe" -ArgumentList "`"$installRoot`"" | Out-Null
     }
 
     $ans = [System.Windows.Forms.MessageBox]::Show(
-        "Cài đặt hoàn tất vào:`r`n$installRoot`r`n`r`nĐã tạo biểu tượng trên Desktop và Start Menu.`r`nMở ứng dụng ngay bây giờ?",
+        $msg,
         "Cài đặt thành công",
         "YesNo",
         "Information"
